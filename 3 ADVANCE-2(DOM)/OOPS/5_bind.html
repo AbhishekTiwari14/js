@@ -1,0 +1,31 @@
+<!-- bind: helps preserves the current context and pass it to a fxn. for later use (ie, whenever that function is invoked)
+ex.) we want to access 'react' class ka context when button is clicked. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button>Button</button>
+</body>
+<script>
+    class React{
+        constructor(){
+            this.library = "React";
+            this.server = "http://dummyserver.com";
+            //cuurent context yani ki puri class pass karna hai when button is clicked
+            document.querySelector('button').addEventListener('click', this.handleClick.bind(this)); 
+        }
+        
+        handleClick(){
+            console.log("button clicked");
+            console.log(this); // prints "React {library: 'React', server: 'http://dummyserver.com'}" but if we would not have used bind, it would just have printed "<button>Button</button>"
+            console.log(this.server); //prints "http://dummyserver.com" but if we would not have used bind, it would print "undefined"
+        }
+    }
+    const app = new React();
+</script>
+</html>

@@ -1,0 +1,152 @@
+DOM: Helps in selecting(& manupulating) elements using Document object & its methods
+
+DOM Tree/Structure: Window->Document->HTML->Head, Body
+Body->div,p,etc. tags
+
+document.getElementById('idName')  
+document.getElementByClassName('className')
+
+innerText V/S textcontent V/S innerHTML:
+-> innerText provides only the visible content while textContent provides complete content. innerHTML provides the HTML code written within the element Ex.)
+    <h1 Id = "heading> I am <span style = "display: none;"> abhi </span> tiwari</h1>
+    //so, 
+    ->document.getElementById('idName').innerText = " I am tiwari" 
+    ->document.getElementById('idName').textContent = " I am abhi tiwari"
+    ->document.getElementById('idName').innerHTML = " I am <span style = "display: none;"> abhi </span> tiwari"
+
+querySelector V/S querySelectorAll:
+-> Both work same as CSS Selectors, only difference is that querySelector selects the first child/appearance of given Selector while querySelectorAll selects all occurences of the Selector. EX.)
+-> document.querySelector('#idName' or '.className' or 'ul' or 'p' or 'h2')
+
+Array v/s NodeList v/s HTML Collection:
+-> these selectors returns nodelist (or html collection is some cases) which are similar to array but not really.
+-> we can use forEach() to traverse NodeList but can't use map
+-> For such methods, convert them to array as: Array.from(var. name used to store selector) then use methods of array on them
+
+-> selector chaining with relations:
+parent.children: gives all children of parent
+parent.firstElementChild, parent.lastElementChild
+childnth.parentElement -> gives parent of selected child
+childnth.nextElementSibling: gives child(n+1)th 
+
+->Creating new element with JS: 1) createElement(), 2) setAttribute('att.Name': 'value'), 3) createTextNode('') 4) appendChild() 5) document.body.appendChild()
+
+const dabba = document.createElement('div' or 'h1' or 'span' etc.);
+const data = dabba.createTextNode("dabbe ke andar ka text");
+dabba.appendChild(data);
+dabba.className = "header";
+dabba.id = "sar";
+dabba.setAttribute("alt", "walpapaper");
+dabbas.style.backgroundColor = "blue";
+document.body.appendChild(dabba);
+
+//Above code will create :
+<div class = "header" id = "sar" alt = "walpaper" style="backgroundColor: blue">dabbe ke andar ka text</div> and insert it in Body
+
+EVENTS:
+-> btn.addEventListener('click', (e) =>{
+        body.style.backgroundColor = e.target.id;
+        e.target gives the targetted tag: ex.) <span class="button" id="yellow"></span>
+    }, false) //false is by default(no need to write it explicitly): 
+    false=> event propogation->bubbling, ie, event propogation is from children to parent
+    true=> event propogation->capturing, ie, event propogation is from parent to children
+-> e.target. 
+
+SetInterval: code written inside callback fxn. will run every "Interval" miliseconds.   Ex.) 
+setInterval(() => {
+    let date = new Date();
+    console.log(date.toLocaleTimeString())
+}, 1000); // will print time every second
+
+ASYNC JS:
+-> JS (engine such as v8) is by-default synchronous(line by line code execution) and single-threaded(each operation waits for the last one t   o complete before executing) in nature(ie, js engine-> synchro. but complete JS runtime such as browser and node.js provide us with async. methods)
+-> Blocking v/s non-blocking code: Blocking code blocks the flow of program untill the prev. line is executed , ie, it reads files synchronously. Non-blocking code is generally better but depends on the use-case
+    -> use case: 1) Blocking code: User registered success message to be sent to user (must be sent only after it is confirmed that DB has stored user's data, hence blocking code should be used)
+->Web API provides with async 8opiew3methods like setTimeout(), setInterval() & fetch(). [These are not provided by js engine].
+    while setTimeout() & setInterval() pass by task queue, fetch() passes by high priority queue.
+-> setTimeout() V/S setInterval(): setTimeout(fxn, t) executes the fxn. after a delay of 't'ms while setInterval(fxn, t) keeps executing the fxn. after every 't'ms
+-> clearTimeout() & clearInterval() are used to stop these methods.
+
+PROMISE object:A promise object represents eventual completion (or failure) of an "async" operation and its resulting value.
+-> States of promises:  
+    1) Pending: Initial state 2) fulfilled: eventual state when operation is successfully completed 3) Rejected: eventual state when operation fails
+-> creating a promise: const promise = new promise((resolve, reject) => {})
+-> consuming a promise: 
+    METHOD1: .then() -> promise.then(() => { lorem return x}).then((x)=> {lorem}).catch((err)=> clg(err)).finally(()=> {})
+    //.then wala executes when promise is fulfilled, .catch wala executes if promise is reejected.
+    METHOD2: async await fxn. -> async function vada(){ const response = try{await lorem} catch(err) => clog(err)} 
+
+API CALLS:
+1) AJAX(Async. JS And XML): 
+    Sr.No.->State-> Detail
+    0->UNSENT->Client created but no request made yet.
+    1->OPENED->open() ie, api request has been made
+    2-> Header_Recieved-> send() ie, responese has been created & header & status are available
+    3->LOADING-> Downloading of response data4->DONE-> Operation Completed
+
+2) FETCH: 
+    Modern alternate of AJAX 
+    fetch('url').then((responese)=> {lorem})
+    NOTE: fetch() generally gets executed before other web apis such as setTimeout() & setInterval() as it passes through priority(or micro task) queue while  other apis pass through task queue.
+    When a fetch call is made, it starts doing 2 things simultaneously, 1) reserves space in memory and makes arrays onFulfilled[](.resolve ke liye) & onRejection[](.reject ke liye); 2) makes a network request via browser(or node) and puts response in the relevant array.(Note: even errors like 404 will go to .onFulfilled[] bcoz error 404 means that request was made successfully, while if request gayi hi nahi ya atack gayi, then response will go to .onRejection[])
+
+ 
+OOPS: 
+-> Does JS have classes?
+Yes & no. JS is primarily a prototype-based language and classes are just syntactic sugar over existing prototype-based inheritance mechanism
+    
+-> 'this' keyword: used to refer to current context. Within an object 'this' returns the whole object itself. In global context, 'this' returns {}(ie, empty object) in local env.(ie, vs code) , but in browser's console 'this' returns 'window' object 
+
+-> constructor fxns.: used to create multiple objects with same structure & behavior. Instances(ie, objects) are created using 'new' keyword.
+-> If we try creating multiple instances of a constructor fxn. without using 'new' keyword, then the latest instance will overwrite the previous instance and same data will be held by all instances
+
+/*
+
+Here's what happens behind the scenes when the new keyword is used:
+
+A new object is created: The new keyword initiates the creation of a new JavaScript object.
+
+A prototype is linked: The newly created object gets linked to the prototype property of the constructor function. This means that it has access to properties and methods defined on the constructor's prototype.
+
+The constructor is called: The constructor function is called with the specified arguments and this is bound to the newly created object. If no explicit return value is specified from the constructor, JavaScript assumes this, the newly created object, to be the intended return value.
+
+The new object is returned: After the constructor function has been called, if it doesn't return a non-primitive value (object, array, function, etc.), the newly created object is returned.
+
+*/
+
+->JavaScript is primarily a prototype-based(ie, inheritance-based) language, which means that objects in JavaScript are linked to other objects. In JavaScript, each object has a private property which holds a link to another object called its prototype. This prototype object has its own prototype, and so on, forming a chain of objects linked together.
+
+When you try to access a property or method on an object, JavaScript will first look for that property or method directly on the object. If it doesn't find it there, it will look at the object's prototype, and if it's not found there, it will continue up the prototype chain until it either finds the property/method or reaches the end of the chain.
+
+This behavior allows for inheritance in JavaScript - if an object doesn't have a property or method defined on itself, it can inherit it from its prototype.
+
+->In JavaScript, everything is an object, this is due to the language's prototype-based nature.
+For example, functions are objects in JavaScript. They have properties and methods because they are instances of the Function object. Similarly, arrays are objects with properties and methods defined on their prototype.
+Even primitive values like strings, numbers, and booleans can behave like objects because JavaScript automatically converts them to wrapper objects when you try to access properties or methods on them.
+This behavior is made possible by JavaScript's ability to treat functions and other values as first-class citizens, allowing them to be manipulated and passed around as data.
+
+-> INHERITANCE: if we want to inherit properties/methods of an object  into another object, old way is to use __proto: {inheritedObjectName} or {inheriterObjectName}.__proto__ = {inheritedObjectName}
+//In modern syntax: Object.setPrototypeOf({inheriterObjectName}, {inheritedObjectName})
+
+->CALL, BIND & APPLY::
+->Call:passes current execution context to another function. 
+// When we call an 'inner' fxn. from within an 'outer' fxn., then just as the call is made, the current context no longer remains the 'outer' fxn. , in such case, when the inner fxn. call is made, 'this' keyword starts refering to the global exec. context rather than current context of outer fxn.. So, to hold the current ex. context of 'outer' fxn. when calling the 'inner' fxn., we use call.
+inner.call(this, gender);  //this para will help pass the contect of outer fxn.
+
+->Bind: helps preserves the current context and pass it to a fxn. for later use (ie, whenever that function is invoked). only difference of bind with call is that .call is done while calling the fxn. while .bind is done before, so that current context can be binded whenever the fxn. is called 
+
+-> class is nothing but syntactical suger over traditional constructor fxn. & prototype(See file classes.js in oops folder)
+-> Inheritance: __proto__ -> extends; call: -> super in classes
+-> 'static' keyword is used to deny access of a particular method written within constructor fxn./class to its instances objects
+
+-> Math.PI ki value 3.14... hai , par kya hum is value ko change kar sakte hain (for ex. hum jab bhi Math.PI likhen to computer value 7 le, always). Ans is NO. Why? bcoz Math object ke 'PI' property ke discription mein uski writable: false set hai.
+console.log(Object.getOwnPropertyDescriptor(Math, "PI")) // prints { value: 3.141592653589793, writable: false, enumerable: false, configurable: false }
+
+->Getters & Setters: They allow you to define custom behavior when getting or setting the value of an object's property from outside the class. get & set can only be used together & not individually.
+get name(){
+        return this._name.toUpperCase(); // "_" prefix is standard, here, basically we are creating a new variable (name & _name are 2 diff. variables) bcoz if we use the same variable, then there will be a race of who sets the name-> constructor or setter, leading to a 'call stack full' error. This new variable (ie, with _) will overwrite the original var. when its value is set 
+    }
+
+-> //Lexical scope: Outer fxn. shares its scope with the inner fxn. Here, Outer fxn. can be parent or ancestor 
+//Sibling fxns. don't share each others' scope.
+closure: when outer fxn. returns inner fxn., then not just the context of inner fxn. but also its lexical scope(ie, outer fxn. ka scope) is passed

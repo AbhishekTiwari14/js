@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <div class="child" id = "c1">1</div>
+        <div class="child" id = "c2">2</div>
+        <div class="child" id = "c3">3</div>
+        <div class="child" id = "c4">4</div>
+    </div>
+</body>
+<script>
+    //addEventListener: event bubbling(false: ie default) V/s even Capturing(true)
+    const parent = document.querySelector('.wrapper');
+    const c2 = document.querySelector('#c2')
+    
+    //Default: false-> event bubbling: event propogation is from children to parent -> below code will print child first and then parent
+    parent.addEventListener('click', () => {
+        console.log("Parent");
+    });
+    c3.addEventListener('click', () => {
+        console.log("Child");
+    });
+    // it prints : Child 
+                // Parent
+
+    
+    //Case2: true-> event capturing: event propogation is from parent to children -> below code will print parent first and then child 
+    const c3 = document.querySelector('#c3')
+
+    parent.addEventListener('click', () => {
+        console.log("Parent");
+    }, true);
+    c3.addEventListener('click', () => {
+        console.log("Child");
+    }, true);
+    // it prints : Parent  
+                // Child
+
+
+
+    
+</script>
+</html>

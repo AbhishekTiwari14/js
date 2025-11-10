@@ -1,0 +1,23 @@
+<!-- Real life ex. of closures -> suppose we have many buttons and we want to change bg color to the specified button. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="blue">blue</button> 
+    <button id="orange">orange</button> 
+</body>
+<script>
+    function handleClick(color){
+        return function(){
+            document.body.style.backgroundColor = `${color}`;
+        }
+    }
+    document.getElementById('blue').onclick = handleClick('blue');
+    document.getElementById('orange').onclick = handleClick('orange');
+</script>
+</html>

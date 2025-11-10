@@ -1,0 +1,32 @@
+1 COLOR FLIPPER) 
+-> To generate random hex color: 
+myArray = [0,1,2,3,4,5,6,7,8,9,'A','B','C','D','E','F']
+randomIndex = Math.floor(Math.random()*16) //returns integer b/w [0,16)
+generateColor{
+    color = "#";
+    for(i=0, i<6,i++){
+        color+= myArray(randomIndex())
+    }
+}
+
+2 COUNTER)
+->To get classlist of button clicked and check for a particlualr class in it:
+classes = e.target.classlist;
+classes.includes("req. className")
+
+3 REVIEWS) 
+
+Multiple Buttons to listen -> select all at once(give common class name and use query selector all) and loop over them via forEach to listen -> e.currentTarget.
+
+add/remove class from classlist to show/hide nav/side menu on menu button clicks. use . classlist.toggle("className") to add/remove class]
+
+if we want to populate multiple cards/articles/containers, we use map & return the html code & fter joining them with "" (to remove , b/w html codes(which are returned) and then we .innerHTML this code to whichever outer container we want it to populate.
+
+dataset-> html attribute data-uniqueName =  "value"
+this way we can access that particular tag with .dataset = "value" or .getAttribute('data-uniqueName')
+
+const selectedTask = document.querySelector(`.task [data-timestamp ="${timestamp}"]`);
+here .task is className & data-timestamp = attribute
+
+
+addeventlistener("onDOMLoad")

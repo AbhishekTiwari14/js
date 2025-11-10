@@ -1,0 +1,39 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    height: 80vh;
+    width: 90vw;
+    padding: 10vw 10vh;  
+    background-color: rgb(189, 229, 255);
+}
+
+.wrapper{
+    padding: 40px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.box{
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+    padding: 10px;
+    margin: 10px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 2px;
+}
+
+.question{
+    display: flex;
+    justify-content: space-between;
+}
+
+.hideans{
+    display: none;
+}

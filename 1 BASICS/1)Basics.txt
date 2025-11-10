@@ -1,0 +1,41 @@
+Adding JS: 
+1-> <script></script> tag just above </body> in HTML File 
+2-> separate index.js file & link in HTML File-> <script src="index.js"></script> at the bottom of body tag  
+
+-> let vs const : variable declared as let can be reassigned different values but const cannot change its value
+
+-> let vs var: var does'nt bound to any local/block scope (which is actually a problem, so we use let)
+
+-> undefined v/s null: when a variable is declared but is not assigned any value, then it is undefined(ex. let a;); while null indicates that a variable is intntionally empty
+
+-> JS is "Dynamically Typed" : ie, DT of a var. can be changed at runtime (no need to define type beforehand):
+ex.) let a = "Abhi";
+     a = 55;  // works 
+
+-> Primitive(call by value) DTs: 1) String 2)No. 3) Boolean 4) null 5) Undefined 6) Symbol 7) BigInt
+-> Reference/Non-Primitive (call by Reference) DTs: 1) Objects 2) Arrays 3) Fxns.
+1-> OBJECTS: Syntax/:ex.) 
+const person = {
+    name: 'Abhishek',
+    age: 20,
+    gender: 'M'
+};
+//Accessing Keys(& values)
+M-1: Dot Notation: 
+    person.age = 22;
+    console.log(person.name);
+M-2: Bracket Notation:
+    let selected = 'name';
+    person[selected] = 'Ab';
+    console.log(person.name);
+
+2-> ARRAYS: ex.) let ages = [20,'a',39];
+To access an element->ages[0] = 20 and...
+
+3-> FXNS.: ex.) 
+function fname(param1, param2) {        //  or const fname = function(p1, p2){}
+    return param1 + param2;
+}
+console.log(fname(2,4)); //6
+
+-> All reference DTs as well as NUll -> typeof() -> Object
